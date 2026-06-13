@@ -210,6 +210,18 @@ function closeModal() {
         modal.classList.add("hidden");
     }
 }
+function cekLogin() {
+    const halamanLogin =
+        window.location.pathname.includes("login.html");
+
+    if (halamanLogin) return;
+
+    const isLogin = localStorage.getItem("isLogin");
+
+    if (isLogin !== "true") {
+        window.location.href = "login.html";
+    }
+}
 
 function cekLoginPage() {
     const halamanLogin =
@@ -225,8 +237,9 @@ function cekLoginPage() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+    cekLogin();
+    cekLoginPage();
     loadNavbarUser();
     initMobileMenu();
     updateProgress();
-    cekLoginPage();
 });

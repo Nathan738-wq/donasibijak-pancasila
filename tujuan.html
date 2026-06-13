@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Tujuan - DonasiBijak</title>
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background: #f8fafc;
+        color: #1e293b;
+      }
+
+      .glass {
+        background: white;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .hero-bg {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+      }
+
+      .card {
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="fixed top-0 w-full z-50 bg-white shadow-md">
+      <div
+        class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="donasi-removebg-preview.png"
+            alt="DonasiBijak"
+            class="w-10 h-10 md:w-12 md:h-12 object-contain"
+          />
+
+          <div>
+            <h1 class="text-xl md:text-2xl font-bold text-red-700">
+              DonasiBijak
+            </h1>
+
+            <p class="text-[10px] md:text-xs text-red-500">
+              BERLANDASKAN PANCASILA
+            </p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex gap-6 text-gray-700">
+          <a href="index.html" class="hover:text-red-600"> Home </a>
+
+          <a href="tujuan.html" class="text-red-600 font-bold"> Tujuan </a>
+
+          <a href="fenomena.html" class="hover:text-red-600"> Fenomena </a>
+
+          <a href="etika.html" class="hover:text-red-600"> Etika </a>
+
+          <a href="interaktif.html" class="hover:text-red-600"> Donasi </a>
+
+          <a href="kesimpulan.html" class="hover:text-red-600"> Kesimpulan </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="nav-right"></div>
+
+          <button id="menuBtn" class="md:hidden text-red-600 text-2xl">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+        <a href="index.html" class="block px-6 py-4 border-b hover:bg-red-50">
+          Home
+        </a>
+
+        <a
+          href="tujuan.html"
+          class="block px-6 py-4 border-b bg-red-50 text-red-600 font-bold"
+        >
+          Tujuan
+        </a>
+
+        <a
+          href="fenomena.html"
+          class="block px-6 py-4 border-b hover:bg-red-50"
+        >
+          Fenomena
+        </a>
+
+        <a href="etika.html" class="block px-6 py-4 border-b hover:bg-red-50">
+          Etika
+        </a>
+
+        <a
+          href="interaktif.html"
+          class="block px-6 py-4 border-b hover:bg-red-50"
+        >
+          Donasi
+        </a>
+
+        <a href="kesimpulan.html" class="block px-6 py-4 hover:bg-red-50">
+          Kesimpulan
+        </a>
+
+        <div id="mobile-nav-right" class="p-4 border-t"></div>
+      </div>
+    </nav>
+
+    <section
+      class="hero-bg min-h-[50vh] flex items-center justify-center pt-20"
+    >
+      <div class="text-center px-6">
+        <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold text-white">
+          Tujuan Website
+        </h1>
+
+        <p class="text-base md:text-xl text-red-100 mt-6">
+          Membangun Kesadaran Berdonasi Secara Bijak dan Bertanggung Jawab
+        </p>
+      </div>
+    </section>
+
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-center text-red-700 mb-12"
+        >
+          Tujuan DonasiBijak
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="glass rounded-3xl p-8 text-center card">
+            <i class="fas fa-book-open text-5xl text-red-600"></i>
+
+            <h3 class="text-2xl font-bold mt-6">Edukasi</h3>
+
+            <p class="text-slate-600 mt-4">
+              Memberikan pemahaman kepada masyarakat mengenai pentingnya donasi
+              digital yang aman, transparan, dan bertanggung jawab.
+            </p>
+          </div>
+
+          <div class="glass rounded-3xl p-8 text-center card">
+            <i class="fas fa-shield-heart text-5xl text-red-600"></i>
+
+            <h3 class="text-2xl font-bold mt-6">Kesadaran</h3>
+
+            <p class="text-slate-600 mt-4">
+              Meningkatkan kesadaran masyarakat agar selalu melakukan verifikasi
+              sebelum memberikan bantuan melalui platform digital.
+            </p>
+          </div>
+
+          <div class="glass rounded-3xl p-8 text-center card">
+            <i class="fas fa-scale-balanced text-5xl text-red-600"></i>
+
+            <h3 class="text-2xl font-bold mt-6">Pancasila</h3>
+
+            <p class="text-slate-600 mt-4">
+              Menghubungkan aktivitas donasi dengan nilai kemanusiaan, gotong
+              royong, persatuan, dan keadilan sosial yang terkandung dalam
+              Pancasila.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-red-50">
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-red-700 mb-8">
+          Mengapa Website Ini Dibuat?
+        </h2>
+
+        <p class="text-lg text-slate-600 leading-relaxed">
+          Perkembangan teknologi membuat proses donasi menjadi lebih mudah dan
+          cepat dilakukan. Namun kemudahan tersebut juga diikuti dengan
+          munculnya berbagai kasus penipuan donasi digital yang merugikan
+          masyarakat. Oleh karena itu, DonasiBijak hadir sebagai media edukasi
+          untuk membantu masyarakat memahami cara berdonasi yang aman,
+          transparan, serta sesuai dengan nilai-nilai luhur Pancasila.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-center text-red-700 mb-12"
+        >
+          Manfaat yang Diharapkan
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="glass rounded-3xl p-8 text-center">
+            <i class="fas fa-users text-5xl text-red-600"></i>
+
+            <h3 class="text-xl font-bold mt-5">Masyarakat Lebih Cerdas</h3>
+
+            <p class="mt-4 text-slate-600">
+              Masyarakat mampu membedakan donasi yang terpercaya dan yang
+              berpotensi penipuan.
+            </p>
+          </div>
+
+          <div class="glass rounded-3xl p-8 text-center">
+            <i class="fas fa-hand-holding-heart text-5xl text-red-600"></i>
+
+            <h3 class="text-xl font-bold mt-5">Budaya Gotong Royong</h3>
+
+            <p class="mt-4 text-slate-600">
+              Menumbuhkan kepedulian sosial dan semangat membantu sesama secara
+              bertanggung jawab.
+            </p>
+          </div>
+
+          <div class="glass rounded-3xl p-8 text-center">
+            <i class="fas fa-landmark text-5xl text-red-600"></i>
+
+            <h3 class="text-xl font-bold mt-5">Pengamalan Pancasila</h3>
+
+            <p class="mt-4 text-slate-600">
+              Mendorong penerapan nilai-nilai Pancasila dalam kehidupan digital
+              sehari-hari.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-white border-t py-10">
+      <div class="text-center">
+        <img src="donasi-removebg-preview.png" class="w-16 mx-auto mb-4" />
+
+        <h3 class="font-bold text-xl text-red-700">DonasiBijak</h3>
+
+        <p class="text-gray-500 mt-2 px-4">
+          Website Edukasi Donasi Digital Berlandaskan Nilai-Nilai Pancasila
+        </p>
+
+        <p class="text-gray-400 mt-4">© 2026 DonasiBijak</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

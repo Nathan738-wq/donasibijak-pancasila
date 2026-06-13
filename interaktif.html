@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Simulasi Donasi - DonasiBijak</title>
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background: #f8fafc;
+        color: #1e293b;
+      }
+
+      .glass {
+        background: white;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .hero-bg {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+      }
+
+      .card {
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .selected {
+        border: 3px solid #dc2626;
+        background: #fef2f2;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="fixed top-0 w-full z-50 bg-white shadow-md">
+      <div
+        class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="donasi-removebg-preview.png"
+            class="w-10 h-10 md:w-12 md:h-12 object-contain"
+          />
+
+          <div>
+            <h1 class="text-xl md:text-2xl font-bold text-red-700">
+              DonasiBijak
+            </h1>
+
+            <p class="text-[10px] md:text-xs text-red-500">
+              BERLANDASKAN PANCASILA
+            </p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex gap-6 text-gray-700">
+          <a href="index.html">Home</a>
+          <a href="tujuan.html">Tujuan</a>
+          <a href="fenomena.html">Fenomena</a>
+          <a href="etika.html">Etika</a>
+          <a href="interaktif.html" class="text-red-600 font-bold">Donasi</a>
+          <a href="kesimpulan.html">Kesimpulan</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="nav-right"></div>
+
+          <button id="menuBtn" class="md:hidden text-red-600 text-2xl">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+        <a href="index.html" class="block px-6 py-4 border-b">Home</a>
+        <a href="tujuan.html" class="block px-6 py-4 border-b">Tujuan</a>
+        <a href="fenomena.html" class="block px-6 py-4 border-b">Fenomena</a>
+        <a href="etika.html" class="block px-6 py-4 border-b">Etika</a>
+        <a
+          href="interaktif.html"
+          class="block px-6 py-4 border-b bg-red-50 text-red-600 font-bold"
+          >Donasi</a
+        >
+        <a href="kesimpulan.html" class="block px-6 py-4">Kesimpulan</a>
+
+        <div id="mobile-nav-right" class="p-4 border-t"></div>
+      </div>
+    </nav>
+
+    <section
+      class="hero-bg min-h-[45vh] flex items-center justify-center pt-20"
+    >
+      <div class="text-center px-6">
+        <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold text-white">
+          Simulasi Donasi
+        </h1>
+
+        <p class="text-base md:text-xl text-red-100 mt-5">
+          Belajar Berdonasi Sesuai Nilai-Nilai Pancasila
+        </p>
+      </div>
+    </section>
+
+    <section class="py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="glass rounded-3xl p-8">
+          <h2 class="text-3xl font-bold text-red-700 text-center mb-10">
+            Pilih Program Donasi
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-6 mb-10">
+            <div
+              class="campaign card glass p-6 rounded-3xl text-center selected"
+              onclick="pilihProgram(this, 'Bantuan Bencana')"
+            >
+              <i class="fas fa-house-flood-water text-5xl text-red-600"></i>
+
+              <h3 class="font-bold text-xl mt-4">Bantuan Bencana</h3>
+            </div>
+
+            <div
+              class="campaign card glass p-6 rounded-3xl text-center"
+              onclick="pilihProgram(this, 'Pendidikan')"
+            >
+              <i class="fas fa-graduation-cap text-5xl text-red-600"></i>
+
+              <h3 class="font-bold text-xl mt-4">Pendidikan</h3>
+            </div>
+
+            <div
+              class="campaign card glass p-6 rounded-3xl text-center"
+              onclick="pilihProgram(this, 'Kesehatan')"
+            >
+              <i class="fas fa-heart-pulse text-5xl text-red-600"></i>
+
+              <h3 class="font-bold text-xl mt-4">Kesehatan</h3>
+            </div>
+          </div>
+
+          <h3 class="font-bold mb-3">Progress Donasi</h3>
+
+          <div class="w-full bg-gray-200 rounded-full h-6">
+            <div id="progressBar" class="bg-red-600 h-6 rounded-full"></div>
+          </div>
+
+          <div class="flex justify-between mt-2 text-sm">
+            <span id="terkumpul"></span>
+            <span id="target"></span>
+          </div>
+
+          <div class="mt-8">
+            <input
+              type="number"
+              id="amount"
+              value="50000"
+              class="w-full border rounded-2xl p-4"
+            />
+          </div>
+
+          <button
+            onclick="prosesDonasi()"
+            class="w-full mt-8 bg-red-600 hover:bg-red-700 text-white py-5 rounded-2xl font-bold"
+          >
+            Donasi Sekarang
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div
+      id="successModal"
+      class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+    >
+      <div class="bg-white p-8 rounded-3xl max-w-md text-center">
+        <i class="fas fa-circle-check text-green-500 text-7xl mb-5"></i>
+
+        <h2 class="text-3xl font-bold mb-4">Donasi Berhasil</h2>
+
+        <p id="successText"></p>
+
+        <button
+          onclick="closeModal()"
+          class="mt-6 bg-red-600 text-white px-8 py-3 rounded-xl"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+    <div
+      id="paymentModal"
+      class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+    >
+      <div class="bg-white p-8 rounded-3xl max-w-md w-full text-center mx-4">
+        <i class="fas fa-wallet text-red-600 text-6xl mb-4"></i>
+
+        <h2 class="text-3xl font-bold mb-4">Pilih Metode Pembayaran</h2>
+
+        <div class="space-y-3">
+          <button
+            onclick="pilihMetode('QRIS')"
+            class="w-full border p-4 rounded-xl hover:bg-red-50"
+          >
+            QRIS
+          </button>
+
+          <button
+            onclick="pilihMetode('DANA')"
+            class="w-full border p-4 rounded-xl hover:bg-red-50"
+          >
+            DANA
+          </button>
+
+          <button
+            onclick="pilihMetode('OVO')"
+            class="w-full border p-4 rounded-xl hover:bg-red-50"
+          >
+            OVO
+          </button>
+
+          <button
+            onclick="pilihMetode('GoPay')"
+            class="w-full border p-4 rounded-xl hover:bg-red-50"
+          >
+            GoPay
+          </button>
+
+          <button
+            onclick="pilihMetode('Transfer Bank')"
+            class="w-full border p-4 rounded-xl hover:bg-red-50"
+          >
+            Transfer Bank
+          </button>
+        </div>
+
+        <div
+          id="detailPembayaran"
+          class="hidden mt-6 p-4 bg-gray-100 rounded-2xl"
+        >
+          <h3 class="font-bold text-lg mb-2" id="namaMetode"></h3>
+
+          <p class="text-slate-600">
+            Ini adalah simulasi pembayaran untuk tugas/edukasi.
+          </p>
+
+          <button
+            onclick="konfirmasiPembayaran()"
+            class="w-full mt-4 bg-green-600 text-white py-3 rounded-xl"
+          >
+            Saya Sudah Membayar
+          </button>
+        </div>
+
+        <button
+          onclick="tutupPembayaran()"
+          class="w-full mt-4 bg-gray-300 py-3 rounded-xl"
+        >
+          Batal
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

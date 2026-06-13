@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DonasiBijak • Donasi Digital yang Bijak</title>
+      <link rel="shortcut icon" href="favicon.ico">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background: #f8fafc;
+        color: #1e293b;
+      }
+
+      .glass {
+        background: white;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .hero-bg {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+      }
+
+      .card {
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="fixed top-0 w-full z-50 bg-white shadow-md">
+      <div
+        class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="donasi-removebg-preview.png"
+            class="w-10 h-10 md:w-12 md:h-12 object-contain"
+          />
+
+          <div>
+            <h1 class="text-xl md:text-2xl font-bold text-red-700">
+              DonasiBijak
+            </h1>
+
+            <p class="text-[10px] md:text-xs text-red-500">
+              BERLANDASKAN PANCASILA
+            </p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex gap-6 text-gray-700">
+          <a href="index.html" class="text-red-600 font-bold">Home</a>
+          <a href="tujuan.html" class="hover:text-red-600">Tujuan</a>
+          <a href="fenomena.html" class="hover:text-red-600">Fenomena</a>
+          <a href="etika.html" class="hover:text-red-600">Etika</a>
+          <a href="interaktif.html" class="hover:text-red-600">Donasi</a>
+          <a href="kesimpulan.html" class="hover:text-red-600">Kesimpulan</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="nav-right"></div>
+
+          <button id="menuBtn" class="md:hidden text-red-600 text-2xl">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+        <a
+          href="index.html"
+          class="block px-6 py-4 border-b bg-red-50 text-red-600 font-bold"
+        >
+          Home
+        </a>
+
+        <a href="tujuan.html" class="block px-6 py-4 border-b hover:bg-red-50">
+          Tujuan
+        </a>
+
+        <a
+          href="fenomena.html"
+          class="block px-6 py-4 border-b hover:bg-red-50"
+        >
+          Fenomena
+        </a>
+
+        <a href="etika.html" class="block px-6 py-4 border-b hover:bg-red-50">
+          Etika
+        </a>
+
+        <a
+          href="interaktif.html"
+          class="block px-6 py-4 border-b hover:bg-red-50"
+        >
+          Donasi
+        </a>
+
+        <a href="kesimpulan.html" class="block px-6 py-4 hover:bg-red-50">
+          Kesimpulan
+        </a>
+
+        <div id="mobile-nav-right" class="p-4 border-t"></div>
+      </div>
+    </nav>
+
+    <section class="hero-bg min-h-screen flex items-center">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="bg-white/20 text-white px-4 py-2 rounded-full">
+              🇮🇩 Website Edukasi Pancasila
+            </span>
+
+            <h1
+              class="text-4xl sm:text-5xl md:text-7xl font-bold text-white mt-6"
+            >
+              DONASI DIGITAL
+              <span class="block text-red-100"> YANG BIJAK </span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-red-100 mt-8">
+              Belajar berdonasi dengan aman, transparan, dan sesuai nilai-nilai
+              Pancasila.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-10">
+              <a
+                href="interaktif.html"
+                class="bg-white text-red-700 font-bold px-8 py-4 rounded-2xl"
+              >
+                Mulai Donasi
+              </a>
+
+              <a
+                href="tujuan.html"
+                class="border border-white text-white px-8 py-4 rounded-2xl"
+              >
+                Pelajari
+              </a>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <img src="donasi-removebg-preview.png" class="w-64 md:w-96" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
